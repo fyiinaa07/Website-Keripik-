@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FamChips - Keripik Sehat Buah & Sayuran</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-green: #8dd22d;
+      --dark-green: #7ac01f;
+      --light-green: #f0f8e6;
+      --text-dark: #333;
+      --text-light: #555;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+    
+    /* Navbar */
+    .navbar {
+      background-color: rgba(0, 0, 0, 0.8);
+      transition: all 0.3s ease;
+      padding: 15px 0;
+    }
+    
+    .navbar.scrolled {
+      background-color: rgba(0, 0, 0, 0.95);
+      padding: 10px 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: white !important;
+    }
+    
+    .navbar-nav .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin: 0 0.8rem;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    
+    .navbar-nav .nav-link:hover {
+      color: var(--primary-green) !important;
+    }
+    
+    .navbar-nav .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--primary-green);
+      transition: width 0.3s ease;
+    }
+    
+    .navbar-nav .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .btn-green {
+      background-color: var(--primary-green);
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 10px 25px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-green:hover {
+      background-color: var(--dark-green);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('gbr2.jpeg') center/cover no-repeat;
+      height: 100vh;
+      color: white;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+    
+    /* Section Styling */
+    section {
+      padding: 80px 0;
+    }
+    
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--dark-green);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 50px;
+    }
+    
+    /* About Section */
+    .about-video {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Vision & Mission */
+    .vision-mission {
+      background-color: var(--light-green);
+    }
+    
+    .vm-icon {
+      background-color: var(--primary-green);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    
+    .vm-icon i {
+      font-size: 1.5rem;
+      color: white;
+    }
+    
+    .vm-title {
+      color: var(--dark-green);
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    /* Advantages */
+    .advantage-box {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+    
+    .advantage-item {
+      width: 300px;
+      text-align: center;
+      padding: 30px 20px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      background-color: white;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+    
+    .advantage-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .advantage-item img {
+      max-width: 150px;
+      margin-bottom: 20px;
+      height: 120px;
+      object-fit: contain;
+    }
+    
+    /* Gallery */
+    .gallery {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url("gbr3.jpeg") center/cover no-repeat;
+      color: white;
+    }
+    
+    .gallery-images {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .gallery-image {
+      width: 200px;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .gallery-image:hover {
+      transform: scale(1.05);
+    }
+    
+    .gallery-image img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    
+    /* Products */
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .product-img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    
+    .product-info {
+      padding: 20px;
+    }
+    
+    .product-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+    
+    .product-desc {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 15px;
+    }
+    
+    .order-btn {
+      display: inline-block;
+      padding: 8px 20px;
+      border: 1px solid var(--primary-green);
+      color: var(--primary-green);
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .order-btn:hover {
+      background: var(--primary-green);
+      color: white;
+    }
+    
+    /* Certification */
+    .certification {
+      background-color: var(--light-green);
+    }
+    
+    .cert-card {
+      text-align: center;
+      padding: 30px 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+    
+    .cert-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .cert-card img {
+      height: 80px;
+      margin-bottom: 20px;
+      object-fit: contain;
+    }
+    
+    .cert-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+    
+    /* Partners */
+    .partners-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    
+    .partner-logo {
+      height: 60px;
+      filter: grayscale(100%);
+      opacity: 0.7;
+      transition: all 0.3s ease;
+    }
+    
+    .partner-logo:hover {
+      filter: grayscale(0%);
+      opacity: 1;
+    }
+    
+    /* Testimonial */
+    .testimonial {
+      background-color: var(--light-green);
+    }
+    
+    .testimonial-card {
+      background-color: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .user-img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 25px;
+    }
+    
+    .stars {
+      color: var(--primary-green);
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+    
+    .testimonial-author {
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-top: 15px;
+    }
+    
+    .arrow-btn {
+      background-color: var(--primary-green);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    
+    .arrow-btn:hover {
+      background-color: var(--dark-green);
+      transform: scale(1.1);
+    }
+    
+    /* Article */
+    .article-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+    
+    .article-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .article-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    
+    .article-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+      color: white;
+    }
+    
+    .article-date {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      margin-bottom: 8px;
+      display: block;
+    }
+    
+    .article-title {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    
+    .btn-more {
+      background-color: var(--primary-green);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-more:hover {
+      background-color: var(--dark-green);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Contact */
+    .contact {
+      background-color: var(--light-green);
+      padding-bottom: 30px;
+    }
+    
+    .contact-info {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    
+    .contact-address {
+      font-size: 1rem;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+    
+    .contact-details p {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+    
+    .contact-details i {
+      color: var(--primary-green);
+      width: 20px;
+    }
+    
+    .map-container {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .map-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    
+    /* Footer */
+    .footer {
+      background: white;
+      padding: 20px 0;
+      border-top: 1px solid #eaeaea;
+    }
+    
+    .footer p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin: 0;
+    }
+    
+    .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+    
+    .social-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background-color: var(--primary-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    
+    .social-icon:hover {
+      background-color: var(--dark-green);
+      transform: translateY(-3px);
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      
+      .section-title {
+        font-size: 2.2rem;
+      }
+      
+      .user-img {
+        margin-right: 0;
+        margin-bottom: 20px;
+      }
+      
+      .testimonial-card {
+        text-align: center;
+        flex-direction: column;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .contact-info {
+        flex-direction: column;
+        gap: 20px;
+      }
+      
+      .navbar-nav {
+        text-align: center;
+        padding-top: 15px;
+      }
+      
+      .navbar-nav .nav-link {
+        margin: 5px 0;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .advantage-item {
+        width: 100%;
+      }
+      
+      .gallery-image {
+        width: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">FAMCHIPS</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">Tentang Kami</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Produk</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Galeri</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimoni</a></li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-green px-3" href="#contact">Pesan Sekarang</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="row">
+        <div class="col-lg-8">
+          <h1 class="display-4 fw-bold">Nikmati Lezatnya Camilan<br>Sehat dan Bergizi</h1>
+          <p class="lead mt-3">
+            Selamat datang di FamChips - Keripik buah dan sayuran yang 100% alami, renyah, dan bergizi.  
+            Pilihan tepat untuk camilan sehat anda.
+          </p>
+          <a href="#products" class="btn btn-green mt-3">Pesan Sekarang</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="container py-5" id="about">
+    <h2 class="section-title">Tentang Kami</h2>
+    <p class="section-subtitle">
+      FamChips adalah UMKM dari Kota Batu Jawa Timur yang menghadirkan keripik sehat dari buah dan sayuran pilihan.
+      Setiap produk FamChips dibuat dari bahan 100% alami, diolah secara higienis, dan dikemas dengan penuh cinta.
+      Kami terus tumbuh dan berinovasi demi menghadirkan camilan yang bukan hanya enak, tapi juga sehat dan penuh manfaat.
+    </p>
+
+    <div class="mx-auto" style="max-width: 800px;">
+      <video controls autoplay muted loop class="w-100 rounded shadow about-video">
+        <source src="video1.mp4" type="video/mp4">
+        Browser Anda tidak mendukung video ini.
+      </video>
+    </div>
+  </section>
+
+  <!-- Vision & Mission -->
+  <section class="vision-mission py-5">
+    <div class="container">
+      <h2 class="section-title">Visi & Misi</h2>
+      <p class="section-subtitle">
+        FamChips berkomitmen untuk menyediakan camilan sehat yang berkualitas tinggi dengan bahan-bahan alami terbaik.
+      </p>
+
+      <div class="row g-5 align-items-start">
+        <!-- Gambar -->
+        <div class="col-md-6">
+          <img src="gbr1.jpg" class="img-fluid rounded shadow" alt="Toko FamChips" style="max-width: 100%; height: auto;">
+        </div>
+
+        <!-- Vision & Mission -->
+        <div class="col-md-6 d-flex flex-column gap-5">
+          <!-- Vision -->
+          <div class="text-start">
+            <div class="vm-icon">
+              <i class="fas fa-eye"></i>
+            </div>
+            <h4 class="vm-title">Visi</h4>
+            <p class="text-muted">
+              Menjadi produsen camilan sehat terdepan di Indonesia dengan produk inovatif yang terbuat dari bahan alami, 
+              mendukung gaya hidup sehat, dan ramah lingkungan.
+            </p>
+          </div>
+
+          <!-- Mission -->
+          <div class="text-start">
+            <div class="vm-icon">
+              <i class="fas fa-bullseye"></i>
+            </div>
+            <h4 class="vm-title">Misi</h4>
+            <p class="text-muted">
+              Menyediakan camilan sehat berkualitas tinggi dengan bahan baku lokal terbaik, 
+              mengedukasi masyarakat tentang pentingnya pola makan sehat, dan menciptakan lapangan kerja 
+              yang berkelanjutan bagi komunitas lokal.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advantages -->
+  <section class="container py-5">
+    <h2 class="section-title">Keunggulan Produk</h2>
+    <p class="section-subtitle">
+      Karakteristik unik atau manfaat produk yang membuatnya lebih menarik bagi pelanggan dibandingkan produk pesaing
+    </p>
+    <div class="advantage-box">
+      <div class="advantage-item">
+        <img src="lg1.png" alt="MomChipz Logo">
+        <h4>100% Bahan Alami</h4>
+        <p>
+          Dibuat dari buah dan sayuran segar pilihan tanpa bahan pengawet, pewarna, atau perasa buatan. 
+          Menjaga rasa asli dan nutrisi alami dalam setiap gigitan.
+        </p>
+      </div>
+      <div class="advantage-item">
+        <img src="lg2.png" alt="FamChips Logo">
+        <h4>Proses Higienis</h4>
+        <p>
+          Diproses dengan teknologi modern yang menjaga kebersihan dan kualitas. 
+          Setiap tahap produksi diawasi ketat untuk memastikan standar keamanan pangan terpenuhi.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery py-5" id="gallery">
+    <div class="container">
+      <h2 class="section-title text-white">Galeri Produk</h2>
+      <div class="gallery-images">
+        <div class="gallery-image">
+          <img src="apel.png" alt="Keripik Apel">
+        </div>
+        <div class="gallery-image">
+          <img src="brokoli.jpeg" alt="Keripik Brokoli">
+        </div>
+        <div class="gallery-image">
+          <img src="bamer.jpeg" alt="Keripik Bawang Merah">
+        </div>
+        <div class="gallery-image">
+          <img src="nangka.jpeg" alt="Keripik Nangka">
+        </div>
+        <div class="gallery-image">
+          <img src="pisang.jpeg" alt="Keripik Pisang">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="container py-5" id="products">
+    <h2 class="section-title">Produk Kami</h2>
+    <p class="section-subtitle">
+      FamChips menghadirkan berbagai pilihan keripik buah dan sayuran yang diolah dari bahan-bahan 100% organik hasil kebun sendiri.
+    </p>
+    
+    <div class="row g-4">
+      <!-- Produk 1 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="product-card">
+          <img src="apple.jpeg" class="product-img" alt="Apple Chips">
+          <div class="product-info">
+            <h3 class="product-title">Apple Chips</h3>
+            <p class="product-desc">Keripik apel renyah alami dari irisan apel pilihan. Tanpa pewarna untuk menjaga rasa dan gizi.</p>
+            <a href="#" class="order-btn">Pesan Sekarang</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Produk 2 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="product-card">
+          <img src="brokoli.jpeg" class="product-img" alt="Broccoli Chips">
+          <div class="product-info">
+            <h3 class="product-title">Broccoli Chips</h3>
+            <p class="product-desc">Keripik Brokoli asli, renyah, gurih dan nutrisinya tetap menyehatkan.</p>
+            <a href="#" class="order-btn">Pesan Sekarang</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Produk 3 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="product-card">
+          <img src="bamer.jpeg" class="product-img" alt="Shallot Chips">
+          <div class="product-info">
+            <h3 class="product-title">Shallot Chips</h3>
+            <p class="product-desc">Keripik Bawang Merah yang renyah dan gurih, tambahan sempurna untuk hidangan.</p>
+            <a href="#" class="order-btn">Pesan Sekarang</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produk 4 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="product-card">
+          <img src="ubiu.jpeg" class="product-img" alt="Ubi Chips">
+          <div class="product-info">
+            <h3 class="product-title">Ubi Chips</h3>
+            <p class="product-desc">Keripik ubi manis alami dengan tekstur renyah dan rasa yang menggugah selera.</p>
+            <a href="#" class="order-btn">Pesan Sekarang</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produk 5 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="product-card">
+          <img src="nangka.jpeg" class="product-img" alt="Jackfruit Chips">
+          <div class="product-info">
+            <h3 class="product-title">Jackfruit Chips</h3>
+            <p class="product-desc">Keripik nangka dengan cita rasa manis alami dan tekstur yang renyah.</p>
+            <a href="#" class="order-btn">Pesan Sekarang</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produk 6 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="product-card">
+          <img src="cabai.jpeg" class="product-img" alt="Chili Chips">
+          <div class="product-info">
+            <h3 class="product-title">Chili Chips</h3>
+            <p class="product-desc">Keripik cabai dengan tingkat kepedasan yang pas, cocok untuk pencinta pedas.</p>
+            <a href="#" class="order-btn">Pesan Sekarang</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produk 7 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="product-card">
+          <img src="baput.jpeg" class="product-img" alt="Garlic Chips">
+          <div class="product-info">
+            <h3 class="product-title">Garlic Chips</h3>
+            <p class="product-desc">Keripik bawang putih dengan aroma khas dan rasa gurih yang nikmat.</p>
+            <a href="#" class="order-btn">Pesan Sekarang</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produk 8 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="product-card">
+          <img src="pisang.jpeg" class="product-img" alt="Banana Chips">
+          <div class="product-info">
+            <h3 class="product-title">Banana Chips</h3>
+            <p class="product-desc">Keripik pisang manis dan renyah, camilan sehat untuk segala usia.</p>
+            <a href="#" class="order-btn">Pesan Sekarang</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certification -->
+  <section class="certification py-5">
+    <div class="container">
+      <h2 class="section-title">Sertifikasi</h2>
+      <p class="section-subtitle">
+        Karakteristik unik atau manfaat produk yang membuatnya lebih menarik bagi pelanggan dibandingkan produk pesaing
+      </p>
+    
+      <div class="row g-4">
+        <!-- Sertifikat 1 -->
+        <div class="col-md-4">
+          <div class="cert-card">
+            <img src="halal.png" alt="Halal Indonesia">
+            <h3 class="cert-title">HALAL INDONESIA</h3>
+            <p>Produk FamChips telah lolos sertifikasi Halal dari lembaga yang berwenang.</p>
+          </div>
+        </div>
+    
+        <!-- Sertifikat 2 -->
+        <div class="col-md-4">
+          <div class="cert-card">
+            <img src="badan pom.png" alt="Badan POM">
+            <h3 class="cert-title">BADAN POM</h3>
+            <p>Produk FamChips telah terdaftar di Badan Pengawas Obat dan Makanan.</p>
+          </div>
+        </div>
+    
+        <!-- Sertifikat 3 -->
+        <div class="col-md-4">
+          <div class="cert-card">
+            <img src="haccp.png" alt="HACCP">
+            <h3 class="cert-title">HACCP</h3>
+            <p>Proses produksi FamChips mengikuti standar keamanan pangan HACCP.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Partners -->
+  <section class="container py-5">
+    <div class="row align-items-center">
+      <!-- Kiri -->
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <h2 class="section-title text-start">Partner Kami</h2>
+        <p class="text-muted">
+          FamChips adalah UMKM dari Kota Batu Jawa Timur yang menghadirkan keripik sehat dari buah dan sayuran pilihan.
+          Kami bekerja sama dengan berbagai mitra untuk menyebarkan produk sehat ke seluruh Indonesia.
+        </p>
+      </div>
+  
+      <!-- Kanan -->
+      <div class="col-lg-6">
+        <div class="partners-logos">
+          <img src="ro.jpeg" alt="RotiO" class="partner-logo">
+          <img src="hp.jpeg" alt="Hypermart" class="partner-logo">
+          <img src="md.jpeg" alt="Monde" class="partner-logo">
+          <img src="am.jpeg" alt="Alfamart" class="partner-logo">
+          <img src="lm.jpeg" alt="Lemonilo" class="partner-logo">
+          <img src="kb.jpeg" alt="Kota Batu" class="partner-logo">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="testimonial py-5" id="testimonials">
+    <div class="container">
+      <h2 class="section-title">Testimoni</h2>
+  
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="testimonial-card d-flex align-items-center">
+            <img src="gbr4.png" alt="User" class="user-img">
+            <div class="testimonial-content">
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p class="testimonial-text">
+                "Chilli Chips-nya enak banget! Pedesnya berasa, tapi nggak lebay—pas di mulut,
+                nggak bikin seret. Teksturnya ringan dan renyah, jadi makin susah berhenti ngunyah.
+                Camilan ini cocok banget buat nemenin nonton bola atau kumpul bareng temen.
+                Sekali coba, langsung pengen nambah terus!"
+              </p>
+              <h4 class="testimonial-author">David Dardiri</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Article -->
+  <section class="container py-5">
+    <div class="article-container">
+      <h2 class="section-title">Artikel</h2>
+      <p class="section-subtitle">
+        Karakteristik unik atau manfaat produk yang membuatnya lebih menarik bagi pelanggan dibandingkan produk pesaing
+      </p>
+  
+      <div class="row g-4 mb-5">
+        <!-- Card 1 -->
+        <div class="col-md-4">
+          <div class="article-card">
+            <img src="gbr6.jpeg" alt="Article 1" class="article-img">
+            <div class="article-overlay">
+              <span class="article-date"><i class="far fa-calendar-alt me-2"></i>12 November 2024</span>
+              <h3 class="article-title">Menggali Manfaat Buah dan Sayur untuk Kesehatan Tubuh</h3>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Card 2 -->
+        <div class="col-md-4">
+          <div class="article-card">
+            <img src="gbr5.jpeg" alt="Article 2" class="article-img">
+            <div class="article-overlay">
+              <span class="article-date"><i class="far fa-calendar-alt me-2"></i>12 November 2024</span>
+              <h3 class="article-title">Tips Memilih Camilan Sehat untuk Keluarga</h3>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Card 3 -->
+        <div class="col-md-4">
+          <div class="article-card">
+            <img src="gbr7.jpeg" alt="Article 3" class="article-img">
+            <div class="article-overlay">
+              <span class="article-date"><i class="far fa-calendar-alt me-2"></i>12 November 2024</span>
+              <h3 class="article-title">Inovasi Keripik Sehat dari Bahan Lokal</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="text-center">
+        <button class="btn-more">Baca Artikel Lainnya</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact py-5" id="contact">
+    <div class="container">
+      <h2 class="section-title">Hubungi Kami – Famchips Arjuna 999</h2>
+  
+      <div class="contact-info">
+        <!-- Kiri: Alamat -->
+        <div class="contact-address">
+          <p>
+            <i class="fas fa-map-marker-alt"></i> Jl. Bukit Berbunga No.176, Sidomulyo,<br>
+            Kec. Batu, Kota Batu, Jawa Timur 65317
+          </p>
+        </div>
+  
+        <!-- Kanan: Kontak -->
+        <div class="contact-details">
+          <p><i class="fas fa-phone"></i> 0851-8463-5509</p>
+          <p><i class="fas fa-envelope"></i> Contact@famchips.com</p>
+        </div>
+      </div>
+  
+      <!-- Map -->
+      <div class="map-container mt-4">
+        <img src="Map.png" alt="Map" class="map-img">
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <p>© 2025 FamChips. All rights reserved.</p>
+        <div class="social-icons mt-3 mt-md-0">
+          <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fas fa-globe"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
